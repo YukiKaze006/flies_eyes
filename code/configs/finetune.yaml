@@ -1,0 +1,46 @@
+# ============================================================
+# 微调配置：从实验目录加载配置和权重
+# ============================================================
+
+# 实验目录（包含 config.yaml 和 checkpoints/best.pth）
+# 使用: python finetune.py --exp-dir experiments/exp_20260512_003108 -d ../FinetuneData
+
+# 数据目录（必须指定，因为微调数据与训练数据不同）
+data:
+  data_dir: "../../FinetuneData"
+  image_size: 512
+  image_keyword: "original figure"
+  eye_keyword: "eye"
+  orb_keyword: "orbital region"
+
+# 训练参数（可覆盖）
+training:
+  num_epochs: 100
+  batch_size: 4
+  lr: 1e-4
+  val_split: 0.2
+  loss: "dice"
+  num_workers: 0
+
+# 数据增强
+augmentation:
+  mean: [0.5, 0.5, 0.5]
+  std: [0.5, 0.5, 0.5]
+  horizontal_flip_p: 0.5
+  random_rotate90_p: 0.5
+  affine:
+    scale: [0.7, 1.0]
+    rotate: [-30, 30]
+    translate_percent: [0.05, 0.05]
+    p: 0.5
+
+# 基础配置（从实验目录自动加载，此处仅作参考）
+model:
+  in_channels: 3
+  num_classes: 2
+  channels: [8, 16, 32, 64]
+  init_bias: -2.0
+  variant: "standard"
+
+seed: 42
+device: null

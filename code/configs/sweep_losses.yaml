@@ -1,0 +1,27 @@
+# ============================================================
+# Sweep: 损失函数对比
+# 同时测试所有损失函数变体
+# 用法: python scripts/sweep.py --sweep configs/sweep_losses.yaml
+# ============================================================
+
+parameters:
+  training.loss:
+    - type: "ce"                                 # 基线：交叉熵
+    - type: "dice"                               # Dice Loss
+      smooth: 1.0
+    - type: "focal"                              # Focal Loss
+      alpha: 0.25
+      gamma: 2.0
+    - type: "tversky"                            # Tversky Loss
+      alpha: 0.7
+      beta: 0.3
+    - type: "combined"                           # CE + Dice
+      ce_weight: 0.5
+      dice_weight: 0.5
+    - type: "ce"                                 # Weighted CE
+      class_weights: [0.2, 0.8]
+
+fixed_overrides:
+  training.num_epochs: 300
+  training.val_every: 10
+  seed: 42

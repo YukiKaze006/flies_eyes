@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sed -n '/channels:/,/in_channels:/p' \"c:\\\\Users\\\\Lenovo\\\\Desktop\\\\flies2.0\\\\code\\\\experiments\\\\_tmp_sweep_000.yaml\")"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\Lenovo\\Desktop\\flies2.0\\code\\experiments"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+name: seg
+channels:
+  - defaults
+dependencies:
+  - python=3.10
+  - pandas=2.3.1
+prefix: /data/jxchen/anaconda3/envs/seg

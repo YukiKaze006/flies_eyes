@@ -1,0 +1,30 @@
+# ============================================================
+# Sweep: 架构变体对比
+# 同时测试所有架构变体
+# 用法: python scripts/sweep.py --sweep configs/sweep_architectures.yaml
+# ============================================================
+
+parameters:
+  model:
+    - channels: [8, 16, 32, 64]
+      variant: "standard"
+      block_type: "conv"
+    - channels: [8, 16, 32, 64]
+      variant: "attention"
+    - channels: [8, 16, 32, 64]
+      variant: "standard"
+      block_type: "se"
+    - channels: [8, 16, 32, 64]
+      variant: "standard"
+      block_type: "residual"
+    - channels: [8, 16, 32, 64]
+      variant: "deep_sup"
+    - channels: [8, 16, 32, 64]
+      variant: "standard"
+      block_type: "conv"
+      dropout: 0.2
+
+fixed_overrides:
+  training.num_epochs: 300
+  training.val_every: 10
+  seed: 42

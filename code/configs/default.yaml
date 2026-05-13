@@ -1,0 +1,66 @@
+# ============================================================
+# Dual-Head U-Net++ Training Configuration
+# ============================================================
+
+# --- Device ---
+# "cuda", "cpu", or null (auto-detect)
+device: null
+
+# --- Random seed ---
+seed: 42
+
+# --- Data ---
+data:
+  data_dir: "../TrainingData"          # Path to training images/masks
+  image_size: 512                       # Resize images to this square size
+  image_keyword: "ori"                  # Keyword to identify original images
+  eye_keyword: "eye"                    # Keyword to identify eye masks
+  orb_keyword: "orb"                    # Keyword to identify orbit masks
+  test_split: 0.1                       # Fraction held out for final test (0 = no test set)
+
+# --- Model ---
+model:
+  in_channels: 3
+  num_classes: 2
+  channels: [8, 16, 32, 64]            # Encoder/decoder channel widths
+  init_bias: -2.0                       # Final layer bias init (for class imbalance)
+
+# --- Training ---
+training:
+  mode: "scratch"                       # "scratch" or "finetune"
+  pretrained_path: null                 # Path to .pth for finetuning
+
+  num_epochs: 300
+  batch_size: 8
+  lr: 0.0001                           # Adam learning rate
+  val_split: 0.1                       # Fraction of data for validation
+  num_workers: 0                        # DataLoader workers (0 = main process)
+  val_every: 5                          # Validate every N epochs
+
+  # Early stopping
+  early_stopping:
+    patience: 30                        # Stop if no improvement for N validations (0 = disabled)
+    min_delta: 0.001                    # Minimum change to count as improvement
+
+  # Checkpointing
+  save_every: 0                         # Save periodic ckpt every N epochs (0 = only best)
+
+# --- Data Augmentation ---
+augmentation:
+  mean: [0.5, 0.5, 0.5]
+  std: [0.5, 0.5, 0.5]
+  horizontal_flip_p: 0.5
+  random_rotate90_p: 0.5
+  affine:
+    scale: [0.7, 1.0]
+    rotate: [-30, 30]
+    translate_percent: [0.05, 0.05]
+    p: 0.5
+
+# --- Logging ---
+logging:
+  exp_root: "experiments"               # Root directory for all experiments
+  exp_name: null                        # Custom experiment name (null = auto timestamp)
+  # Additional tags for experiment tracking (optional)
+  tags: []
+  notes: ""

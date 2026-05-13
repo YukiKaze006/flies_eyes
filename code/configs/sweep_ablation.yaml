@@ -1,0 +1,16 @@
+# 消融实验搜索配置
+# 用法: python scripts/sweep.py --sweep configs/sweep_ablation.yaml
+# 分别测试不同模型大小和无增强的效果
+
+parameters:
+  model.channels:
+    - [4, 8, 16, 32]       # 小型模型
+    - [8, 16, 32, 64]      # 基准模型
+    - [16, 32, 64, 128]    # 大型模型
+  augmentation.horizontal_flip_p: [0.0, 0.5]
+  augmentation.random_rotate90_p: [0.0, 0.5]
+
+fixed_overrides:
+  training.num_epochs: 300
+  training.val_every: 10
+  seed: 42

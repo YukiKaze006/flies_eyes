@@ -1,0 +1,26 @@
+# ============================================================
+# Sweep: 全方位消融实验
+# 模型大小 × 损失函数 × 关键架构选择
+# 用法: python scripts/sweep.py --sweep configs/sweep_full_ablation.yaml --dry-run
+# ============================================================
+
+parameters:
+  model.channels:
+    - [4, 8, 16, 32]
+    - [8, 16, 32, 64]
+    - [16, 32, 64, 128]
+
+  training.loss:
+    - type: "ce"
+    - type: "dice"
+    - type: "combined"
+
+  model.variant:
+    - "standard"
+    - "attention"
+    - "deep_sup"
+
+fixed_overrides:
+  training.num_epochs: 300
+  training.val_every: 10
+  seed: 42

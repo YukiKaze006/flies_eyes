@@ -1,0 +1,15 @@
+# 超参数搜索示例配置
+# 用法: python scripts/sweep.py --sweep configs/sweep_example.yaml
+
+parameters:
+  # 网格搜索：学习率 × 通道数
+  training.lr: [0.001, 0.0001, 0.00001]
+  model.channels:
+    - [8, 16, 32, 64]
+    - [16, 32, 64, 128]
+  training.batch_size: [4, 8]
+  augmentation.horizontal_flip_p: [0.0, 0.5]
+
+fixed_overrides:
+  training.num_epochs: 100     # sweep 时用较少 epoch
+  training.val_every: 10

@@ -1,0 +1,54 @@
+# ============================================================
+# 消融实验：Tversky Loss
+# Dice 的泛化形式，通过 alpha/beta 控制 FP/FN 权衡
+# alpha=0.7, beta=0.3: 更重视 FN（减少漏检）
+# ============================================================
+
+device: null
+seed: 42
+
+data:
+  data_dir: "../TrainingData"
+  image_size: 512
+  image_keyword: "ori"
+  eye_keyword: "eye"
+  orb_keyword: "orb"
+
+model:
+  in_channels: 3
+  num_classes: 2
+  channels: [8, 16, 32, 64]
+  init_bias: -2.0
+
+training:
+  mode: "scratch"
+  pretrained_path: null
+  num_epochs: 300
+  batch_size: 8
+  lr: 0.0001
+  val_split: 0.1
+  num_workers: 0
+  val_every: 5
+  save_every: 0
+  loss:
+    type: "tversky"
+    alpha: 0.7
+    beta: 0.3
+    smooth: 1.0
+
+augmentation:
+  mean: [0.5, 0.5, 0.5]
+  std: [0.5, 0.5, 0.5]
+  horizontal_flip_p: 0.5
+  random_rotate90_p: 0.5
+  affine:
+    scale: [0.7, 1.0]
+    rotate: [-30, 30]
+    translate_percent: [0.05, 0.05]
+    p: 0.5
+
+logging:
+  exp_root: "experiments"
+  exp_name: null
+  tags: ["ablation", "tversky_loss"]
+  notes: "消融实验：Tversky Loss (alpha=0.7, beta=0.3)"
